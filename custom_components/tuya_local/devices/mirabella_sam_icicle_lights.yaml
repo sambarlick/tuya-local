@@ -1,0 +1,103 @@
+# Sam's Mirabella Genio RGB 6 Function Icicle Light (modelId 000001k8py).
+# New config: no upstream config matches this device.
+# Effect parameter strings (DPs 102-107) and music (101) are kept as
+# hidden attributes; set the effects up in the app if you want to change them.
+name: Genio icicle lights (Sam)
+products:
+  - id: dpyv2s2r27zqfbkl
+    manufacturer: Mirabella Genio
+    model: RGB 6 Function Icicle Light
+entities:
+  - entity: light
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 2
+        type: string
+        name: color_mode
+        mapping:
+          - dps_val: white
+            value: white
+          - dps_val: colour
+            value: hs
+          - dps_val: scene
+            value: Scene
+          - dps_val: Slowflash
+            value: Slow flash
+          - dps_val: Jump
+            value: Jump
+          - dps_val: FLASH
+            value: Strobe
+          - dps_val: STROBE
+            value: Flash
+          - dps_val: ASYNFADE
+            value: Async fade
+          - dps_val: ASYNJUMP
+            value: Async jump
+      - id: 3
+        type: integer
+        name: brightness
+        range:
+          min: 25
+          max: 255
+      - id: 5
+        type: hex
+        name: rgbhsv
+        format:
+          - name: r
+            bytes: 1
+          - name: g
+            bytes: 1
+          - name: b
+            bytes: 1
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: v
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+      - id: 101
+        type: string
+        name: music
+        optional: true
+        hidden: true
+      - id: 102
+        type: string
+        name: slow_flash_data
+        optional: true
+        hidden: true
+      - id: 103
+        type: string
+        name: jump_data
+        optional: true
+        hidden: true
+      - id: 104
+        type: string
+        name: strobe_data
+        optional: true
+        hidden: true
+      - id: 105
+        type: string
+        name: flash_data
+        optional: true
+        hidden: true
+      - id: 106
+        type: string
+        name: async_fade_data
+        optional: true
+        hidden: true
+      - id: 107
+        type: string
+        name: async_jump_data
+        optional: true
+        hidden: true
