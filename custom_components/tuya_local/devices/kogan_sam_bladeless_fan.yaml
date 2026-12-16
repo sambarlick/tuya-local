@@ -53,11 +53,11 @@ entities:
           - dps_val: close
             value: "off"
           - dps_val: sleep
-            value: sleep
+            value: "Sleep Mode"
           - dps_val: fresh
-            value: fresh
+            value: "Nature Mode"
           - dps_val: heavy
-            value: strong
+            value: "Turbo Mode"
       - id: 8
         type: boolean
         name: oscillate

@@ -18,11 +18,11 @@ entities:
           - dps_val: close
             value: normal
           - dps_val: sleep
-            value: sleep
+            value: "Sleep Mode"
           - dps_val: fresh
-            value: fresh
+            value: "Nature Mode"
           - dps_val: heavy
-            value: strong
+            value: "Turbo Mode"
       - id: 3
         type: integer
         name: speed
