@@ -15,7 +15,7 @@ class TargetTemperatureTests:
 
     def test_target_temperature(self):
         self.dps[self.targetTempDps] = 25 * self.targetTempScale
-        self.assertEqual(self.targetTemp.target_temperature, 25)
+        self.assertEqual(self.targetTemp.native_target_temperature, 25)
 
     def test_target_temperature_step(self):
         self.assertEqual(
