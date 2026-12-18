@@ -1146,6 +1146,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         _LOGGER.error(NOT_FOUND, config[CONF_TYPE])
         return False
 
+    device.set_default_manufacturer_model(*device_conf.default_manufacturer_model())
+
     entities = set()
     for e in device_conf.all_entities():
         entities.add(e.entity)

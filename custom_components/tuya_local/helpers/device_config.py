@@ -262,6 +262,26 @@ class TuyaDeviceConfig:
 
         return result
 
+    def default_manufacturer_model(self):
+        """Return the (manufacturer, model) to show when none was chosen.
+
+        Used for devices whose config entry does not record a product.
+        When the config lists a single product, its manufacturer and
+        model are used. When it lists several, the manufacturer is used
+        only if they all share it. The model falls back to the config
+        name when no single model applies.
+        """
+        pairs = [p for p in self.product_display_entries() if p != (None, None)]
+        manufacturer = None
+        model = None
+        if len(pairs) == 1:
+            manufacturer, model = pairs[0]
+        elif pairs:
+            makers = {m for m, _ in pairs}
+            if len(makers) == 1:
+                manufacturer = next(iter(makers))
+        return manufacturer, model or self.name
+
 
 class TuyaEntityConfig:
     """Representation of an entity config for a supported entity."""

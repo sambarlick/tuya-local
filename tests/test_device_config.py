@@ -1019,3 +1019,54 @@ def test_writing_target_range(mocker):
     mock_device = mocker.MagicMock()
     cfg = TuyaDpsConfig(mock_entity, mock_config)
     assert cfg.get_values_to_set(mock_device, 100) == {"1": 16}
+
+
+def _config_with_products(products, name="Test device"):
+    cfg = TuyaDeviceConfig("eurom_600_heater.yaml")
+    cfg._config = {"name": name, "products": products, "entities": []}
+    return cfg
+
+
+def test_default_manufacturer_model_single_product():
+    cfg = _config_with_products(
+        [{"id": "abcdefgh", "manufacturer": "Kogan", "model": "KAHTP10"}]
+    )
+    assert cfg.default_manufacturer_model() == ("Kogan", "KAHTP10")
+
+
+def test_default_manufacturer_model_shared_manufacturer():
+    cfg = _config_with_products(
+        [
+            {"id": "abcdefgh", "manufacturer": "Kogan", "model": "A"},
+            {"id": "bcdefghi", "manufacturer": "Kogan", "model": "B"},
+        ]
+    )
+    assert cfg.default_manufacturer_model() == ("Kogan", "Test device")
+
+
+def test_default_manufacturer_model_mixed_manufacturers():
+    cfg = _config_with_products(
+        [
+            {"id": "abcdefgh", "manufacturer": "Kogan", "model": "A"},
+            {"id": "bcdefghi", "manufacturer": "Arlec", "model": "B"},
+        ]
+    )
+    assert cfg.default_manufacturer_model() == (None, "Test device")
+
+
+def test_default_manufacturer_model_no_products():
+    cfg = _config_with_products([])
+    assert cfg.default_manufacturer_model() == (None, "Test device")
+
+
+def test_default_manufacturer_model_product_without_details():
+    cfg = _config_with_products([{"id": "abcdefgh"}])
+    assert cfg.default_manufacturer_model() == (None, "Test device")
+
+
+def test_default_manufacturer_model_for_every_config():
+    """Every config gives a model to show."""
+    for cfg in available_configs():
+        parsed = TuyaDeviceConfig(cfg)
+        _, model = parsed.default_manufacturer_model()
+        assert model, f"{cfg} has no default model"

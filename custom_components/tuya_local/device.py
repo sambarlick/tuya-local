@@ -79,6 +79,8 @@ class TuyaLocalDevice(object):
         self._name = name
         self._manufacturer = manufacturer
         self._model = model
+        self._default_manufacturer = None
+        self._default_model = None
         self._children = []
         self._force_dps = []
         self._product_ids = []
@@ -184,11 +186,19 @@ class TuyaLocalDevice(object):
         info = {
             "identifiers": {(DOMAIN, self.unique_id)},
             "name": self.name,
-            "manufacturer": self._manufacturer or "Tuya",
+            "manufacturer": (
+                self._manufacturer or self._default_manufacturer or "Tuya"
+            ),
         }
-        if self._model:
-            info["model"] = self._model
+        model = self._model or self._default_model
+        if model:
+            info["model"] = model
         return info
+
+    def set_default_manufacturer_model(self, manufacturer, model):
+        """Set the make and model to show when the config entry has none."""
+        self._default_manufacturer = manufacturer
+        self._default_model = model
 
     @property
     def has_returned_state(self):

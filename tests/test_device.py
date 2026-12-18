@@ -85,6 +85,35 @@ def test_device_info(subject, mock_api):
     }
 
 
+def test_device_info_uses_default_make_and_model(subject, mock_api):
+    """Falls back to the make and model from the device config."""
+    subject.set_default_manufacturer_model("Kogan", "Bladeless Fan")
+    assert subject.device_info == {
+        "identifiers": {("tuya_local", mock_api().id)},
+        "name": "Some name",
+        "manufacturer": "Kogan",
+        "model": "Bladeless Fan",
+    }
+
+
+def test_device_info_prefers_chosen_make_and_model(subject, mock_api):
+    """A make and model recorded in the config entry win over defaults."""
+    subject._manufacturer = "Arlec"
+    subject._model = "Grid Connect Fan"
+    subject.set_default_manufacturer_model("Kogan", "Bladeless Fan")
+    info = subject.device_info
+    assert info["manufacturer"] == "Arlec"
+    assert info["model"] == "Grid Connect Fan"
+
+
+def test_device_info_default_model_without_manufacturer(subject, mock_api):
+    """Without a known manufacturer, Tuya is shown with the default model."""
+    subject.set_default_manufacturer_model(None, "Heater")
+    info = subject.device_info
+    assert info["manufacturer"] == "Tuya"
+    assert info["model"] == "Heater"
+
+
 @pytest.mark.asyncio
 async def test_delete_keeps_device_entry_when_stop_fails(hass, mocker):
     """Device cache should not be removed before stop succeeds."""
